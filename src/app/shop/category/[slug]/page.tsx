@@ -233,7 +233,7 @@ export default async function CategoryPage({ params }: PageProps) {
                       aria-disabled="true"
                       className="inline-block bg-gray-300 text-gray-500 font-bold py-3 px-8 rounded-full text-center uppercase tracking-wider text-sm w-max mb-6 cursor-not-allowed"
                     >
-                      Add to Cart
+                      Out of Stock
                     </button>
                   ) : (
                     (product as any).images?.[0]?.amazonLink && (
