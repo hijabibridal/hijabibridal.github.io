@@ -17,7 +17,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 // Add your real product slugs here once you're done testing.
 const PAYPAL_SLUGS = ['test', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals'];
 
-// Upcoming products: show a greyed-out, unclickable "Add to Cart" with no
+// Upcoming products: show a greyed-out, unclickable "Out of Stock" with no
 // price. Slugs must match the product's slug in bridal-products.json exactly.
 // When a product is ready to sell, move its slug from here into PAYPAL_SLUGS
 // (and add it to HALAL_NAILS_VARIANTS first).
@@ -588,7 +588,7 @@ export default async function ProductPage({ params }: PageProps) {
                   aria-disabled="true"
                   className="inline-block bg-gray-300 text-gray-500 font-bold py-3 px-8 rounded-full text-center uppercase tracking-wider text-sm w-max mb-6 cursor-not-allowed"
                 >
-                  Add to Cart
+                  Out of Stock
                 </button>
               ) : (
                 product.images[0]?.amazonLink && (
