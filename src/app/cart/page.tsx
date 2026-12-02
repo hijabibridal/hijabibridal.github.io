@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCart } from '@/context/CartContext'
-import { HALAL_NAILS_VARIANTS, BUNDLE_PRICE } from '@/data/halal-nails-variants'
+import { HALAL_NAILS_VARIANTS, getPrice } from '@/data/halal-nails-variants'
 import { FLAT_RATE_AMOUNT, FREE_SHIPPING_THRESHOLD, FREE_SHIPPING_COUNTRY_LABEL } from '@/data/paypal-countries'
 
 // Isolated specifically because useSearchParams() requires a Suspense
@@ -29,7 +29,7 @@ function CartAutoAdd() {
       addItem({
         slug: variant.slug,
         name: variant.name,
-        price: BUNDLE_PRICE,
+        price: getPrice(variant.sku),
         color: variant.color,
         sku: variant.sku,
         image: variant.image,
@@ -55,6 +55,7 @@ function trackAddToCart(
   source: string
 ) {
   try {
+    const price = getPrice(v.sku)
     const w = window as any
     w.dataLayer = w.dataLayer || []
     w.dataLayer.push({ ecommerce: null })
@@ -62,13 +63,13 @@ function trackAddToCart(
       event: 'add_to_cart',
       ecommerce: {
         currency: 'USD',
-        value: BUNDLE_PRICE,
+        value: price,
         items: [
           {
             item_id: v.sku,
             item_name: v.name,
             item_variant: v.color,
-            price: BUNDLE_PRICE,
+            price: price,
             quantity: 1,
             item_list_name: source,
           },
@@ -217,7 +218,7 @@ export default function CartPage() {
                     addItem({
                       slug: v.slug,
                       name: v.name,
-                      price: BUNDLE_PRICE,
+                      price: getPrice(v.sku),
                       color: v.color,
                       sku: v.sku,
                       image: v.image,
