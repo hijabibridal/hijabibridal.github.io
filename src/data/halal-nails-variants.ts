@@ -42,6 +42,33 @@ export const HALAL_NAILS_VARIANTS: NailVariant[] = [
     url: 'https://hijabibridal.com/shop/product/halal-nails-berries',
     slug: 'halal-nails-berries',
   },
+  {
+    name: 'Test',
+    color: 'Cool Neutrals',
+    image: '/images/halal-nails/attachments/cool-neutrals-halal-nails-solo.webp',
+    sku: 'hnb1004',
+    url: 'https://hijabibridal.com/shop/product/test',
+    slug: 'test',
+  },
 ]
 
 export const PAYPAL_ENABLED_SLUGS = HALAL_NAILS_VARIANTS.map((v) => v.slug)
+
+// One line per product. Add a new line here whenever you add a product
+// to the list above. If a SKU is ever missing, it falls back to
+// BUNDLE_PRICE so nothing breaks.
+export const PRICES_BY_SKU: Record<string, number> = {
+  hnb1001: BUNDLE_PRICE,
+  hnb1002: BUNDLE_PRICE,
+  hnb1003: BUNDLE_PRICE,
+  hnb1004: 75,
+}
+
+export function getPrice(sku: string): number {
+  return PRICES_BY_SKU[sku] ?? BUNDLE_PRICE
+}
+
+// Whole dollars show as "$40", prices with cents show as "$44.99".
+export function formatPrice(price: number): string {
+  return Number.isInteger(price) ? price.toFixed(0) : price.toFixed(2)
+}
