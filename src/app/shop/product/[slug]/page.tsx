@@ -15,7 +15,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 // Products that show the PayPal button instead of the Amazon button.
 // Add your real product slugs here once you're done testing.
-const PAYPAL_SLUGS = ['hnb1001', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals'];
+const PAYPAL_SLUGS = ['test', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals'];
 
 // Upcoming products: show a greyed-out, unclickable "Add to Cart" with no
 // price. Slugs must match the product's slug in bridal-products.json exactly.
