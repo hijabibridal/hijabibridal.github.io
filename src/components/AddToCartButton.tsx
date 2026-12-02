@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 import { useCart } from '@/context/CartContext'
-import { HALAL_NAILS_VARIANTS, BUNDLE_PRICE } from '@/data/halal-nails-variants'
+import { HALAL_NAILS_VARIANTS, getPrice, formatPrice } from '@/data/halal-nails-variants'
 
 // Sends an add_to_cart event to Google Tag Manager's dataLayer so GA4 can
 // count add-to-cart clicks. `source` says which button was clicked.
@@ -12,6 +12,7 @@ function trackAddToCart(
   source: string
 ) {
   try {
+    const price = getPrice(v.sku)
     const w = window as any
     w.dataLayer = w.dataLayer || []
     w.dataLayer.push({ ecommerce: null })
@@ -19,13 +20,13 @@ function trackAddToCart(
       event: 'add_to_cart',
       ecommerce: {
         currency: 'USD',
-        value: BUNDLE_PRICE,
+        value: price,
         items: [
           {
             item_id: v.sku,
             item_name: v.name,
             item_variant: v.color,
-            price: BUNDLE_PRICE,
+            price: price,
             quantity: 1,
             item_list_name: source,
           },
@@ -41,6 +42,7 @@ function trackAddToCart(
 // product" step in the Purchase journey report). Only the item is sent.
 function trackViewItem(v: { sku: string; name: string; color: string }) {
   try {
+    const price = getPrice(v.sku)
     const w = window as any
     w.dataLayer = w.dataLayer || []
     w.dataLayer.push({ ecommerce: null })
@@ -48,13 +50,13 @@ function trackViewItem(v: { sku: string; name: string; color: string }) {
       event: 'view_item',
       ecommerce: {
         currency: 'USD',
-        value: BUNDLE_PRICE,
+        value: price,
         items: [
           {
             item_id: v.sku,
             item_name: v.name,
             item_variant: v.color,
-            price: BUNDLE_PRICE,
+            price: price,
             quantity: 1,
           },
         ],
@@ -84,6 +86,7 @@ export default function AddToCartButton({
 
   const variant =
     HALAL_NAILS_VARIANTS.find((v) => v.slug === initialSlug) || HALAL_NAILS_VARIANTS[0]
+  const price = getPrice(variant.sku)
 
   useEffect(() => {
     if (trackView) trackViewItem(variant)
@@ -94,7 +97,7 @@ export default function AddToCartButton({
     addItem({
       slug: variant.slug,
       name: variant.name,
-      price: BUNDLE_PRICE,
+      price: price,
       color: variant.color,
       sku: variant.sku,
       image: variant.image,
@@ -109,7 +112,7 @@ export default function AddToCartButton({
       onClick={handleClick}
       className="inline-block bg-[#db2777] hover:bg-[#be185d] text-white font-bold py-3 px-8 rounded-full text-center uppercase tracking-wider text-sm transition-colors w-max mb-6"
     >
-      ${BUNDLE_PRICE.toFixed(0)} Add to Cart
+      ${formatPrice(price)} Add to Cart
     </button>
   )
 }
