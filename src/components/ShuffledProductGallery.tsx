@@ -24,7 +24,6 @@ interface Props {
 // change it here too. Products in neither list (dresses, hijabs, etc.) get
 // no button.
 const PAYPAL_SLUGS = [
-  "test",
   "halal-nails-berries",
   "halal-nails-pink-neutrals",
   "halal-nails-cool-neutrals",
