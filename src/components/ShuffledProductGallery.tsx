@@ -3,11 +3,13 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import AddToCartButton from "@/components/AddToCartButton";
+import AmazonButton from "@/components/AmazonButton";
 
 interface Product {
   slug: string;
   name: string;
-  images: { url: string }[];
+  images: { url: string; amazonLink?: string | null }[];
   mainCategorySlugs?: string[];
 }
 
@@ -15,6 +17,25 @@ interface Props {
   pool: Product[];
   galleryIndex: number;
 }
+
+// Buy buttons under each nail product in the blog galleries. These two lists
+// are the same as the ones in the halal-nails category page file. If you
+// change one there (for example when a coming-soon product goes on sale),
+// change it here too. Products in neither list (dresses, hijabs, etc.) get
+// no button.
+const PAYPAL_SLUGS = [
+  "test",
+  "halal-nails-berries",
+  "halal-nails-pink-neutrals",
+  "halal-nails-cool-neutrals",
+];
+const COMING_SOON_SLUGS = [
+  "pink-ombre-halal-nails",
+  "jelly-glass-halal-nails-black",
+  "velvet-nails-press-on-larimar-halal-nails",
+  "shortcake-ombre-pink-halal-nails",
+  "toffee-ombre-nude-halal-nails",
+];
 
 // The three current kits, in the order they should appear at the top of the
 // page: Pink Neutrals, Autumn Berries, Cool Neutrals.
@@ -64,24 +85,55 @@ export default function ShuffledProductGallery({ pool, galleryIndex }: Props) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-10 not-prose">
       {items.map((prod) => (
-        <Link key={prod.slug} href={`/shop/product/${prod.slug}`} className="group block">
-          {/* Same box as the featured image on the blog page:
-              400px high, rounded-3xl, shadow-2xl, light gray background */}
-          <div className="relative h-[400px] w-full rounded-3xl overflow-hidden shadow-2xl bg-gray-50 mb-3">
-            {/* Whole picture shown, 16px padding. On desktop (md and up) the
-                picture is enlarged 50% inside the box. */}
-            <Image
-              src={`/images/${prod.images[0].url.replace(/^\//, "")}`}
-              alt={prod.name}
-              fill
-              className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02] md:scale-150 md:group-hover:scale-[1.55]"
-              unoptimized
-            />
+        <div key={prod.slug}>
+          <Link href={`/shop/product/${prod.slug}`} className="group block">
+            {/* Same box as the featured image on the blog page:
+                400px high, rounded-3xl, shadow-2xl, light gray background */}
+            <div className="relative h-[400px] w-full rounded-3xl overflow-hidden shadow-2xl bg-gray-50 mb-3">
+              {/* Whole picture shown, 16px padding. On desktop (md and up) the
+                  picture is enlarged 50% inside the box. */}
+              <Image
+                src={`/images/${prod.images[0].url.replace(/^\//, "")}`}
+                alt={prod.name}
+                fill
+                className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02] md:scale-150 md:group-hover:scale-[1.55]"
+                unoptimized
+              />
+            </div>
+            <p className="text-black font-bold uppercase text-[10px] tracking-widest text-center group-hover:text-pink-600">
+              {prod.name}
+            </p>
+          </Link>
+
+          {/* Buy button, outside the Link so clicking it doesn't open the
+              product page. Same three states as the halal-nails category
+              page. */}
+          <div className="mt-4 flex justify-center">
+            {PAYPAL_SLUGS.includes(prod.slug) ? (
+              <AddToCartButton
+                initialSlug={prod.slug}
+                source="blog_page"
+                trackView={false}
+              />
+            ) : COMING_SOON_SLUGS.includes(prod.slug) ? (
+              <button
+                disabled
+                aria-disabled="true"
+                className="inline-block bg-gray-300 text-gray-500 font-bold py-3 px-8 rounded-full text-center uppercase tracking-wider text-sm w-max mb-6 cursor-not-allowed"
+              >
+                Out of Stock
+              </button>
+            ) : (
+              prod.images[0]?.amazonLink && (
+                <AmazonButton
+                  href={prod.images[0].amazonLink}
+                  productName={prod.name}
+                  productSlug={prod.slug}
+                />
+              )
+            )}
           </div>
-          <p className="text-black font-bold uppercase text-[10px] tracking-widest text-center group-hover:text-pink-600">
-            {prod.name}
-          </p>
-        </Link>
+        </div>
       ))}
     </div>
   );
