@@ -56,6 +56,20 @@ function clientShuffle(array: Product[]): Product[] {
   return shuffled;
 }
 
+// The blog page restyles every link inside its article (pink text, full
+// width). That makes the Amazon button's text pink on pink. This sets the
+// button's look directly on the link with !important, which page styles
+// can't override. It only touches links inside the button wrapper.
+function fixButtonLinks(wrapper: HTMLDivElement | null) {
+  if (!wrapper) return;
+  wrapper.querySelectorAll("a").forEach((link) => {
+    link.style.setProperty("color", "#ffffff", "important");
+    link.style.setProperty("text-decoration", "none", "important");
+    link.style.setProperty("display", "inline-block", "important");
+    link.style.setProperty("width", "max-content", "important");
+  });
+}
+
 export default function ShuffledProductGallery({ pool, galleryIndex }: Props) {
   const [items, setItems] = useState<Product[]>([]);
 
@@ -109,10 +123,8 @@ export default function ShuffledProductGallery({ pool, galleryIndex }: Props) {
 
           {/* Buy button, outside the Link so clicking it doesn't open the
               product page. Same three states as the halal-nails category
-              page. The [&_a] rules keep the blog's pink underlined link
-              style from changing the Amazon button (a link), which
-              otherwise shows pink text on the pink button. */}
-          <div className="mt-4 flex justify-center [&_a]:!text-white [&_a]:!no-underline">
+              page. */}
+          <div ref={fixButtonLinks} className="mt-4 flex justify-center">
             {PAYPAL_SLUGS.includes(prod.slug) ? (
               <AddToCartButton
                 initialSlug={prod.slug}
