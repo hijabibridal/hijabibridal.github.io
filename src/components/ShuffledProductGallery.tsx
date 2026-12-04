@@ -24,11 +24,14 @@ interface Props {
 // change it here too. Products in neither list (dresses, hijabs, etc.) get
 // no button.
 const PAYPAL_SLUGS = [
+  "hnb1001",
   "halal-nails-berries",
   "halal-nails-pink-neutrals",
   "halal-nails-cool-neutrals",
 ];
 const COMING_SOON_SLUGS = [
+  "dark-red-cat-eye-artificial-nails",
+  "white-cat-eye-hijabi-nails",
   "pink-ombre-halal-nails",
   "jelly-glass-halal-nails-black",
   "velvet-nails-press-on-larimar-halal-nails",
@@ -106,8 +109,10 @@ export default function ShuffledProductGallery({ pool, galleryIndex }: Props) {
 
           {/* Buy button, outside the Link so clicking it doesn't open the
               product page. Same three states as the halal-nails category
-              page. */}
-          <div className="mt-4 flex justify-center">
+              page. The [&_a] rules keep the blog's pink underlined link
+              style from changing the Amazon button (a link), which
+              otherwise shows pink text on the pink button. */}
+          <div className="mt-4 flex justify-center [&_a]:!text-white [&_a]:!no-underline">
             {PAYPAL_SLUGS.includes(prod.slug) ? (
               <AddToCartButton
                 initialSlug={prod.slug}
