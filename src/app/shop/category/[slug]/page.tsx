@@ -19,6 +19,7 @@ const COMING_SOON_SLUGS = [
   'jelly-glass-halal-nails-black',
   'velvet-nails-press-on-larimar-halal-nails',
   'shortcake-ombre-pink-halal-nails',
+  'french-nails-neutral-nail-designs',
   'toffee-ombre-nude-halal-nails',
 ];
 
