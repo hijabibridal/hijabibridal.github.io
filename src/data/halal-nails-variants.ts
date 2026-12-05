@@ -43,7 +43,7 @@ export const HALAL_NAILS_VARIANTS: NailVariant[] = [
     slug: 'halal-nails-berries',
   },
   {
-    name: 'Halal Nails Black Glass with Halal Nail Glue, Gift Box, Pry Card',
+    name: 'Halal Nails Black Glass with Halal Nail Glue, Tin Box, Pry Card',
     color: 'Black Glass',
     image: '/images/halal-nails/attachments/henna-black-smoke-glass-jelly-halal-nails.webp',
     sku: 'hnb1004',
@@ -51,7 +51,7 @@ export const HALAL_NAILS_VARIANTS: NailVariant[] = [
     slug: 'jelly-glass-halal-nails-black',
   },
   {
-    name: 'Halal Nails Pink Ombre with Halal Nail Glue, Gift Box, Pry Card',
+    name: 'Halal Nails Pink Ombre with Halal Nail Glue, Tin Box, Pry Card',
     color: 'Pink Ombre',
     image: '/images/halal-nails/attachments/pink-press-on-nails-soft-gel-short-pink-ombre-model.webp',
     sku: 'hnb1005',
@@ -59,7 +59,7 @@ export const HALAL_NAILS_VARIANTS: NailVariant[] = [
     slug: 'pink-ombre-halal-nails',
   },
   {
-    name: 'Halal Nails Natural French with Halal Nail Glue, Gift Box, Pry Card',
+    name: 'Halal Nails Natural French with Halal Nail Glue, Tin Box, Pry Card',
     color: 'Natural French',
     image: '/images/halal-nails/attachments/french-nails-neutral-nail-designs.webp',
     sku: 'hnb1006',
