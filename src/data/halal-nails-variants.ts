@@ -19,7 +19,7 @@ export type NailVariant = {
 
 export const HALAL_NAILS_VARIANTS: NailVariant[] = [
   {
-    name: 'Halal Nails Pink Neutrals with Halal Nail Glue',
+    name: 'Halal Nails Pink Neutrals with Halal Nail Glue and Pry Card',
     color: 'Pink Neutrals',
     image: '/images/halal-nails/attachments/pink-neutrals-halal-nails-solo.webp',
     sku: 'hnb1001',
@@ -27,7 +27,7 @@ export const HALAL_NAILS_VARIANTS: NailVariant[] = [
     slug: 'halal-nails-pink-neutrals',
   },
   {
-    name: 'Halal Nails Cool Neutrals with Halal Nail Glue',
+    name: 'Halal Nails Cool Neutrals with Halal Nail Glue and Pry Card',
     color: 'Cool Neutrals',
     image: '/images/halal-nails/attachments/cool-neutrals-halal-nails-solo.webp',
     sku: 'hnb1002',
@@ -35,7 +35,7 @@ export const HALAL_NAILS_VARIANTS: NailVariant[] = [
     slug: 'halal-nails-cool-neutrals',
   },
   {
-    name: 'Halal Nails Winter Berries with Halal Nail Glue',
+    name: 'Halal Nails Winter Berries with Halal Nail Glue and Pry Card',
     color: 'Winter Berries',
     image: '/images/halal-nails/attachments/berries-halal-nails-solo.webp',
     sku: 'hnb1003',
@@ -43,10 +43,34 @@ export const HALAL_NAILS_VARIANTS: NailVariant[] = [
     slug: 'halal-nails-berries',
   },
   {
+    name: 'Halal Nails Black Glass with Halal Nail Glue, Gift Box, Pry Card',
+    color: 'Black Glass',
+    image: '/images/halal-nails/attachments/henna-black-smoke-glass-jelly-halal-nails.webp',
+    sku: 'hnb1004',
+    url: 'https://hijabibridal.com/shop/product/jelly-glass-halal-nails-black',
+    slug: 'jelly-glass-halal-nails-black',
+  },
+  {
+    name: 'Halal Nails Pink Ombre with Halal Nail Glue, Gift Box, Pry Card',
+    color: 'Pink Ombre',
+    image: '/images/halal-nails/attachments/pink-press-on-nails-soft-gel-short-pink-ombre-model.webp',
+    sku: 'hnb1005',
+    url: 'https://hijabibridal.com/shop/product/pink-ombre-halal-nails',
+    slug: 'pink-ombre-halal-nails',
+  },
+  {
+    name: 'Halal Nails Natural French with Halal Nail Glue, Gift Box, Pry Card',
+    color: 'Natural French',
+    image: '/images/halal-nails/attachments/french-nails-neutral-nail-designs.webp',
+    sku: 'hnb1006',
+    url: 'https://hijabibridal.com/shop/product/french-nails-neutral-nail-designs',
+    slug: 'french-nails-neutral-nail-designs',
+  },
+  {
     name: 'Test',
     color: 'Cool Neutrals',
     image: '/images/halal-nails/attachments/cool-neutrals-halal-nails-solo.webp',
-    sku: 'hnb1004',
+    sku: 'hnb1',
     url: 'https://hijabibridal.com/shop/product/test',
     slug: 'test',
   },
@@ -61,7 +85,10 @@ export const PRICES_BY_SKU: Record<string, number> = {
   hnb1001: BUNDLE_PRICE,
   hnb1002: BUNDLE_PRICE,
   hnb1003: BUNDLE_PRICE,
-  hnb1004: 75,
+  hnb1004: 25,
+  hnb1005: 25,
+  hnb1006: 25, 
+  hnb1: 75,
 }
 
 export function getPrice(sku: string): number {
