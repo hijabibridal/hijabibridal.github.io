@@ -11,59 +11,38 @@ export default function PrivacyPolicy() {
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4">1. Information We Collect</h2>
         <p className="mb-4">
-          We may collect personal information from you when you interact with our site in the following ways:
+          If you're a casual visitor, we don't collect any personal information from you. Nor do we help social media and other platforms collect your personal browsing information via cookies. We don't use cookies at all. We suspect they are not ethical.
         </p>
-        <ul className="list-disc pl-6 mb-4">
-          <li className="mb-2">Subscribe to our newsletter</li>
-          <li className="mb-2">Submit comments, reviews, or contact forms</li>
-          <li className="mb-2">Make purchases through affiliate links</li>
-        </ul>
         <p>
-          This may include your name, email address, IP address, and browsing behavior through cookies.
+          If you make a purchase from us, we only have the information you submit during checkout, excluding your payment information, which is securely encrypted by Paypal. We never see your payment information. We use the information you submit to ship your order and communicate with you about your order. One thing though, we ask for reviews after you receive your order. Once. If you email us your review, we'll post it under your name or initials, as you like.
         </p>
       </section>
 
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4">2. How We Use Your Information</h2>
         <p className="mb-4">
-          We use the information we collect for the following purposes:
+          We use the information you submit for customer support during shipping, to answer your questions and once to solicit a review. If we decide to send promotional materials, we'll put a little checkbox in the the checkout process for your permission.
         </p>
-        <ul className="list-disc pl-6 mb-4">
-          <li className="mb-2">To provide, improve, and personalize our content and user experience</li>
-          <li className="mb-2">To respond to inquiries and provide customer support</li>
-          <li className="mb-2">To send newsletters and promotional emails (only if you've opted in)</li>
-          <li className="mb-2">To display relevant advertising via affiliate programs like Amazon Associates</li>
-        </ul>
       </section>
 
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4">3. Cookies</h2>
         <p className="mb-4">
-          We use cookies and similar tracking technologies to monitor site activity, analyze traffic via Google Analytics, and track affiliate link performance. 
-        </p>
-        <p>
-          You can choose to disable cookies through your browser settings. Please note that some site functionality may be limited if cookies are disabled.
+          We don't use cookies. We do use Google Analytics, but it doesn't tell us anything about you, personally, only where visitors come from and what pages they visit. Nothing that identifies any person. We don't think you would agree with the way cookies and tracking are used online, nor do we agree with online profiling. Even third-party review systems require cookies and collect customer info, if we let them. We don't. We ask for your review by email without sharing your info with review companies. It would benefit our marketing efforts if we did! But your info isn't a good trade-off.
         </p>
       </section>
 
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4">4. Third-Party Services</h2>
         <p className="mb-4">
-          We work with third-party services to better understand and improve our site:
-        </p>
-        <ul className="list-disc pl-6 mb-4">
-          <li className="mb-2"><strong>Amazon Associates:</strong> Tracks affiliate link clicks and purchases for commission attribution</li>
-          <li className="mb-2"><strong>Google Analytics:</strong> Tracks site visits, behavior, and geographic data to help improve content</li>
-        </ul>
-        <p>
-          These services maintain their own privacy policies. We recommend reviewing them for detailed information about how your data is handled outside our site.
+          We send the information you submit to the warehouse that ships your order so they can ship it. Paypal takes your payment information securely without sharing it, not even with us. Amazon and affiliate platforms used by other websites tell us your first name and your city if you make a purchase through them. That's their policy. I don't find it necessary. I have no use for that information.
         </p>
       </section>
 
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4">5. Data Retention</h2>
         <p>
-          We retain your information only for as long as necessary to fulfill the purposes outlined in this policy or as required by law. You can request removal of your personal data by contacting us directly.
+          We retain the information you submit only for as long as necessary to fulfill the purposes outlined in this policy. You can request removal of your personal data by contacting us directly.
         </p>
       </section>
 
@@ -73,19 +52,19 @@ export default function PrivacyPolicy() {
           You have the right to:
         </p>
         <ul className="list-disc pl-6 mb-4">
-          <li className="mb-2">Access the personal information we hold about you</li>
+          <li className="mb-2">Access the personal information you submitted</li>
           <li className="mb-2">Request correction or deletion of your data</li>
-          <li className="mb-2">Withdraw consent to marketing communications</li>
+          <li className="mb-2">Withdraw consent to marketing communications.</li>
         </ul>
         <p>
-          To exercise any of these rights, please contact us via the details on our <Link href="/about" className="text-blue-600 hover:underline">About Us Page</Link>.
+          To exercise any of these rights, please contact us at bridalhijabi@gmail.com.
         </p>
       </section>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4">7. Policy Updates</h2>
         <p>
-          This privacy policy may be updated periodically. The “Last Updated” date at the top reflects the most recent changes. We recommend reviewing this page from time to time to stay informed about how we handle your information.
+          This privacy policy may be updated periodically. The “Last Updated” date at the top reflects the most recent changes. We recommend reviewing this page from time to time to stay informed about how we handle your information. Thanks for reading. Love and respect to you. -Hijabi Bridal
         </p>
       </section>
     </div>
