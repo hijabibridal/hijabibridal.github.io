@@ -15,7 +15,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 // Products that show the PayPal button instead of the Amazon button.
 // Add your real product slugs here once you're done testing.
-const PAYPAL_SLUGS = ['test', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals'];
+const PAYPAL_SLUGS = ['test', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'french-nails-neutral-nail-designs', 'jelly-glass-halal-nails-black', 'pink-ombre-halal-nails'];
 
 // Upcoming products: show a greyed-out, unclickable "Out of Stock" with no
 // price. Slugs must match the product's slug in bridal-products.json exactly.
@@ -24,11 +24,8 @@ const PAYPAL_SLUGS = ['test', 'halal-nails-berries', 'halal-nails-pink-neutrals'
 const COMING_SOON_SLUGS = [
   'dark-red-cat-eye-artificial-nails',
   'white-cat-eye-hijabi-nails',
-  'pink-ombre-halal-nails',
   'shortcake-ombre-pink-halal-nails',
   'velvet-nails-press-on-larimar-halal-nails',
-  'jelly-glass-halal-nails-black',
-  'french-nails-neutral-nail-designs',
   'toffee-ombre-nude-halal-nails',
 ];
 
@@ -57,7 +54,10 @@ const NAIL_KIT_BLOG_SLUGS = [
 const NAIL_KIT_PRICES: Record<string, number> = {
   'halal-nails-berries': 40,
   'halal-nails-pink-neutrals': 40,
-  'halal-nails-cool-neutrals': 40,
+  'halal-nails-cool-neutrals': 40
+  'pink-ombre-halal-nails': 25
+  'french-nails-neutral-nail-designs': 25 
+  'jelly-glass-halal-nails-black': 25
 };
 
 // Shipping and return details for the kits.
