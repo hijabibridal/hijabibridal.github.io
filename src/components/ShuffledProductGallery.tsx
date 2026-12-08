@@ -28,15 +28,15 @@ const PAYPAL_SLUGS = [
   "halal-nails-berries",
   "halal-nails-pink-neutrals",
   "halal-nails-cool-neutrals",
+  "pink-ombre-halal-nails",
+  "jelly-glass-halal-nails-black",
+  "french-nails-neutral-nail-designs",
 ];
 const COMING_SOON_SLUGS = [
   "dark-red-cat-eye-artificial-nails",
   "white-cat-eye-hijabi-nails",
-  "pink-ombre-halal-nails",
-  "jelly-glass-halal-nails-black",
   "velvet-nails-press-on-larimar-halal-nails",
   "shortcake-ombre-pink-halal-nails",
-  "french-nails-neutral-nail-designs",
   "toffee-ombre-nude-halal-nails",
 ];
 
