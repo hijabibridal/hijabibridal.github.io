@@ -11,15 +11,12 @@ import AmazonButton from '@/components/AmazonButton'
 // These two lists are the same as the ones in the product page file. If you
 // change one there (for example when a coming-soon product goes on sale),
 // change it here too.
-const PAYPAL_SLUGS = ['hnb1001', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals'];
+const PAYPAL_SLUGS = ['hnb1001', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'pink-ombre-halal-nails', 'jelly-glass-halal-nails-black', 'french-nails-neutral-nail-designs'];
 const COMING_SOON_SLUGS = [
   'dark-red-cat-eye-artificial-nails',
   'white-cat-eye-hijabi-nails',
-  'pink-ombre-halal-nails',
-  'jelly-glass-halal-nails-black',
   'velvet-nails-press-on-larimar-halal-nails',
   'shortcake-ombre-pink-halal-nails',
-  'french-nails-neutral-nail-designs',
   'toffee-ombre-nude-halal-nails',
 ];
 
@@ -77,6 +74,7 @@ export default async function CategoryPage({ params }: PageProps) {
     'halal-nails': [
       'halal-nails-pink-neutrals',
       'hijabi-nails-glue-tabs',
+      'french-nails-neutral-nail-designs',
       'halal-nails-cool-neutrals',
       'halal-nails-berries',
     ],
