@@ -44,9 +44,7 @@ const COMING_SOON_SLUGS = [
 // The three current kits, in the order they should appear at the top of the
 // page: Pink Neutrals, Autumn Berries, Cool Neutrals.
 const FEATURED_SLUGS = [
-  "halal-nails-pink-neutrals",
-  "halal-nails-berries",
-  "halal-nails-cool-neutrals",
+  "hijabi-nails-glue-tabs",
 ];
 
 function clientShuffle(array: Product[]): Product[] {
