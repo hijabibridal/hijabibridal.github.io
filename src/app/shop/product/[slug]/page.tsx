@@ -15,7 +15,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 // Products that show the PayPal button instead of the Amazon button.
 // Add your real product slugs here once you're done testing.
-const PAYPAL_SLUGS = ['test', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'french-nails-neutral-nail-designs', 'jelly-glass-halal-nails-black','pink-ombre-halal-nails'];
+const PAYPAL_SLUGS = ['test', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'french-nails-neutral-nail-designs', 'jelly-glass-halal-nails-black', 'pink-ombre-halal-nails'];
 
 // Upcoming products: show a greyed-out, unclickable "Out of Stock" with no
 // price. Slugs must match the product's slug in bridal-products.json exactly.
@@ -27,12 +27,13 @@ const COMING_SOON_SLUGS = [
   'shortcake-ombre-pink-halal-nails',
   'velvet-nails-press-on-larimar-halal-nails',
   'toffee-ombre-nude-halal-nails',
+  'ramadan-2027-halal-nails-velvet-night-garden',
 ];
 
 // Halal Nails kits sold on this site (not on Amazon). These pages get Product
 // schema for Google rich results and Merchant Center. The glue tabs are left
 // out on purpose because they are sold on Amazon.
-const NAIL_KIT_SLUGS = ['halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'jelly-glass-halal-nails-black', 'ayeshas-nail-rings', 'velvet-nails-press-on-larimar-halal-nails', 'shortcake-ombre-pink-halal-nails',];
+const NAIL_KIT_SLUGS = ['halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'jelly-glass-halal-nails-black', 'pink-ombre-halal-nails', 'french-nails-neutral-nail-designs', 'ramadan-2027-halal-nails-velvet-night-garden', 'ayeshas-nail-rings', 'velvet-nails-press-on-larimar-halal-nails', 'shortcake-ombre-pink-halal-nails',];
 
 // Recommended Reading for the Halal Nails kit pages. These are the ONLY
 // articles shown on those pages, in this order. Each slug must match the
