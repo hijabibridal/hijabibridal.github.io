@@ -67,6 +67,14 @@ export const HALAL_NAILS_VARIANTS: NailVariant[] = [
     slug: 'french-nails-neutral-nail-designs',
   },
   {
+    name: 'Halal Nails Ramadan Green with Halal Nail Glue, Tin Box, Pry Card',
+    color: 'Green Cat Eye',
+    image: '/images/halal-nails/attachments/halal-nails-ramadan-night-garden-green-cat-eye.webp',
+    sku: 'hnb1007',
+    url: 'https://hijabibridal.com/shop/product/ramadan-2027-halal-nails-velvet-night-garden',
+    slug: 'ramadan-2027-halal-nails-velvet-night-garden',
+  },
+  {
     name: 'Test',
     color: 'Cool Neutrals',
     image: '/images/halal-nails/attachments/cool-neutrals-halal-nails-solo.webp',
