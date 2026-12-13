@@ -74,9 +74,9 @@ export default async function CategoryPage({ params }: PageProps) {
   const PINNED_PRODUCTS_BY_CATEGORY: Record<string, string[]> = {
     'halal-nails': [
       'halal-nails-pink-neutrals',
+      'ramadan-2027-halal-nails-velvet-night-garden',
       'hijabi-nails-glue-tabs',
       'french-nails-neutral-nail-designs',
-      'halal-nails-cool-neutrals',
       'halal-nails-berries',
     ],
   };
