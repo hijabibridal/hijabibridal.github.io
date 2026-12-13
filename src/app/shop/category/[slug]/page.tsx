@@ -17,7 +17,7 @@ const COMING_SOON_SLUGS = [
   'white-cat-eye-hijabi-nails',
   'velvet-nails-press-on-larimar-halal-nails',
   'shortcake-ombre-pink-halal-nails',
-  'toffee-ombre-nude-halal-nails','
+  'toffee-ombre-nude-halal-nails',
   'ramadan-2027-halal-nails-velvet-night-garden',
 ];
 
