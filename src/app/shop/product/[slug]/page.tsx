@@ -39,12 +39,10 @@ const NAIL_KIT_SLUGS = ['halal-nails-berries', 'halal-nails-pink-neutrals', 'hal
 // articles shown on those pages, in this order. Each slug must match the
 // article's slug in blog-articles.json exactly.
 const NAIL_KIT_BLOG_SLUGS = [
+  'quick-easy-press-on-nails',
   'how-can-you-take-off-fake-nails-at-home',
   'can-you-reuse-press-on-nails',
-  'press-on-vs-acrylic-vs-gel-nails',
   'short-press-on-nails',
-  'how-to-remove-press-on-nails',
-  'halal-nail-glue-adhesive-tabs',
 ];
 
 // Price in US dollars for each kit. Only used if the product data has no
