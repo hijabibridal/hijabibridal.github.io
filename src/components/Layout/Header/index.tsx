@@ -12,7 +12,7 @@ import CartDrawer from '@/components/CartDrawer';
 // pattern as your other product images — double-check this matches your
 // actual /public/images folder.
 const PROMO_IMAGE = '/images/halal-nails/attachments/berries-halal-nails-five.webp';
-const PROMO_LINK = 'https://hijabibridal.com/blog/quick-easy-press-on-nails';
+const PROMO_LINK = 'https://hijabibridal.com/shop/category/halal-nails';
 
 function CartIcon() {
   const { itemCount, toggleDrawer } = useCart();
@@ -37,7 +37,7 @@ function PromoBanner({ compact = false }: { compact?: boolean }) {
         <Image src={PROMO_IMAGE} alt="Halal Nails" fill className="object-cover" />
       </div>
       <span className="font-black text-pink-600 uppercase tracking-tight group-hover:underline">
-        3-Minute Nails!
+        Bridal Nails
       </span>
     </Link>
   );
