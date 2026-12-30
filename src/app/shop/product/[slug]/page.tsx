@@ -15,7 +15,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 // Products that show the PayPal button instead of the Amazon button.
 // Add your real product slugs here once you're done testing.
-const PAYPAL_SLUGS = ['test', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'french-nails-neutral-nail-designs', 'jelly-glass-halal-nails-black', 'pink-ombre-halal-nails'];
+const PAYPAL_SLUGS = ['test', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'french-nails-neutral-nail-designs', 'jelly-glass-halal-nails-black', 'pink-ombre-halal-nails', 'ramadan-2027-halal-nails-velvet-night-garden'];
 
 // Upcoming products: show a greyed-out, unclickable "Out of Stock" with no
 // price. Slugs must match the product's slug in bridal-products.json exactly.
@@ -27,7 +27,6 @@ const COMING_SOON_SLUGS = [
   'shortcake-ombre-pink-halal-nails',
   'velvet-nails-press-on-larimar-halal-nails',
   'toffee-ombre-nude-halal-nails',
-  'ramadan-2027-halal-nails-velvet-night-garden',
 ];
 
 // Halal Nails kits sold on this site (not on Amazon). These pages get Product
@@ -56,7 +55,8 @@ const NAIL_KIT_PRICES: Record<string, number> = {
   'halal-nails-cool-neutrals': 40,
   'pink-ombre-halal-nails': 25,
   'french-nails-neutral-nail-designs': 25, 
-  'jelly-glass-halal-nails-black': 25
+  'jelly-glass-halal-nails-black': 25,
+  'ramadan-2027-halal-nails-velvet-night-garden': 25
 };
 
 // Shipping and return details for the kits.
@@ -147,11 +147,9 @@ function attributeLabel(key: string): string {
 
 // --- EXPANDABLE DESCRIPTION SECTIONS (pages with "nail" or "nails" in the slug) ---
 // On these pages each h2 section of the description becomes a click-to-expand
-// block. The text stays in the page's HTML, so search engines still read all
-// of it. Any section whose heading contains one of these phrases (lowercase)
-// starts open. Add or remove phrases to change which sections start open.
+// block. All sections start closed. The text stays in the page's HTML, so
+// search engines still read all of it.
 // (FAQs on every product are click-to-expand too, all closed to start with.)
-const OPEN_SECTIONS = ['how to wear'];
 
 // Splits the part of the description that starts at the first <h2> into
 // { title, body } sections. If anything doesn't split cleanly it returns an
@@ -687,12 +685,11 @@ export default async function ProductPage({ params }: PageProps) {
 
               {remainingDescription && (
                 descriptionSections.length > 0 ? (
-                  /* Pages with "nail" or "nails" in the slug: each h2 section is a click-to-expand block. The text is still in the page's HTML for search engines. */
+                  /* Pages with "nail" or "nails" in the slug: each h2 section is a click-to-expand block, all closed to start with. The text is still in the page's HTML for search engines. */
                   <div className="mt-4 border-t border-pink-100">
                     {descriptionSections.map((section, idx) => (
                       <details
                         key={idx}
-                        open={OPEN_SECTIONS.some((phrase) => section.title.toLowerCase().includes(phrase))}
                         className="group border-b border-pink-100 py-4"
                       >
                         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
