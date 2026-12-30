@@ -600,10 +600,13 @@ export default async function ProductPage({ params }: PageProps) {
               )}
 
               <figure className="mb-8">
-                <figcaption className="text-gray-800 text-lg leading-relaxed border-l-4 border-pink-200 pl-6">
-                  <div dangerouslySetInnerHTML={{ 
-                    __html: `<strong>${product.images[0]?.figcaption || ''}</strong>` 
-                  }} />
+                <figcaption className="text-gray-800 text-lg leading-relaxed border-l-4 border-pink-200 pl-6 space-y-2">
+                  <div
+                    className="[&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mt-2 [&_ul]:space-y-1 [&_strong]:font-semibold"
+                    dangerouslySetInnerHTML={{
+                      __html: product.images[0]?.figcaption || '',
+                    }}
+                  />
                 </figcaption>
               </figure>
 
