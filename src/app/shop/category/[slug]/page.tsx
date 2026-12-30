@@ -11,14 +11,13 @@ import AmazonButton from '@/components/AmazonButton'
 // These two lists are the same as the ones in the product page file. If you
 // change one there (for example when a coming-soon product goes on sale),
 // change it here too.
-const PAYPAL_SLUGS = ['hnb1001', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'pink-ombre-halal-nails', 'jelly-glass-halal-nails-black', 'french-nails-neutral-nail-designs'];
+const PAYPAL_SLUGS = ['hnb1001', 'halal-nails-berries', 'halal-nails-pink-neutrals', 'halal-nails-cool-neutrals', 'pink-ombre-halal-nails', 'jelly-glass-halal-nails-black', 'french-nails-neutral-nail-designs',  'ramadan-2027-halal-nails-velvet-night-garden'];
 const COMING_SOON_SLUGS = [
   'dark-red-cat-eye-artificial-nails',
   'white-cat-eye-hijabi-nails',
   'velvet-nails-press-on-larimar-halal-nails',
   'shortcake-ombre-pink-halal-nails',
   'toffee-ombre-nude-halal-nails',
-  'ramadan-2027-halal-nails-velvet-night-garden',
 ];
 
 type PageProps = {
@@ -75,9 +74,14 @@ export default async function CategoryPage({ params }: PageProps) {
     'halal-nails': [
       'halal-nails-pink-neutrals',
       'ramadan-2027-halal-nails-velvet-night-garden',
-      'hijabi-nails-glue-tabs',
       'french-nails-neutral-nail-designs',
+      'pink-ombre-halal-nails',
       'halal-nails-berries',
+      'halal-nails-cool-neutrals',
+      'jelly-glass-halal-nails-black',
+      'shortcake-ombre-pink-halal-nails',
+      'hijabi-nails-glue-tabs',
+      'ayeshas-nail-rings'
     ],
   };
   const pinnedSlugs = PINNED_PRODUCTS_BY_CATEGORY[slug];
