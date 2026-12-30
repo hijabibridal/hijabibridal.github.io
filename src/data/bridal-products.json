@@ -460,7 +460,7 @@
       "imageUrl": "halal-nails/attachments/french-nails-neutral-nail-designs-closeup.webp",
       "imageAlt": "Halal Nails press on with our 10-pack of non-damaging adhesive tabs. Salon-quality press on nails, like these new french nails.",
       "metaDescription": "Halal Nails press on with a 10-pack of adhesive tabs that remove quickly, cleanly. Salon nails appearance. Halal press on nails.",
-      "description": "What are Halal Nails? Scroll to View.\nHalal Nails is a salon-quality brand of press on nails: ombre for bridal, simple choices for everyday use, and fancy for events. Halal Nails press on with a strong hold using our 10-pack Halal Nails Glue Tabs, so you can remove/change your nails whenever you're ready. Halal Nails remove and reapply in 3 minutes, in a damage-free process that leaves no residue. No acetone. No filing. Perfectly shaped and thin at the cuticle, you'll never see a ridge. Use code BULK15 at checkout to save %15 when ordering more than $100.",
+      "description": "Halal Nails: salon-quality, reusable press on nail kits that apply/remove in 3 minutes.",
       "longContent": [
 		{
           "heading": "What is best for removing press on nails?",
@@ -510,7 +510,7 @@
           ]
         }
       ],
-      "FAQ_schema": "[{\"@type\": \"Question\", \"name\": \"Where do Halal Nails ship from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"99% of all press on nails are made in China. Our warehouse is also in China and we ship from there, as well. Companies who ship locally pay huge import costs. We avoid that and pass on our savings to you. If your country isn't on the shipping list, it's because we couldn't verify that it will reach you in time using standard shipping. Our products are fully tested, in-house, by Halal Nails. Note on Uyghur slave labor: We refuse to sell any nail product made forcibly. All our nails and glue tabs are machine-made, not handmade. We deal directly with excellent human beings and their factories, not suppliers with tainted supply lines. Our verification process was exhaustive, and we're proud to bring you truly Halal Nails.\"}}, {\"@type\": \"Question\", \"name\": \"How many times can you reuse Halal Nails?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Our variety packs are virgin ABS plastic. Our featured nails are gel or soft gel. All have flexibility. You can reuse them for as long as you like, but it is possible to warp them if you're not gentle when removing them. Halal Nails are designed not to lose their shine or fade in color.\"}}, {\"@type\": \"Question\", \"name\": \"Do Halal Nails damage your nails?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Halal Nails are non-damaging as they come with glue tabs, not nail glue. When you use liquid nail glue, the glue hardens and removal can be extremely difficult resulting in nail damage. Glue tabs are soft jelly tabs made of plastic polyners - no harsh chemicals. They remove easily and cleanly. But the simple form can be deceptive. The hold is strong and can last for several days. Make sure to always prep by massaging in lotion or oil or soaking in warm soapy water then use our press on nail remover card to gently remove the nails. Your natural nails also need to breathe to stay healthy, so a few days in between with no nails at all is a good idea.\"}}]"
+      "FAQ_schema": "[{\"@type\": \"Question\", \"name\": \"What is Halal Nails?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Halal Nails is a salon-quality brand of press on nails: ombre for bridal, simple choices for everyday use, and fancy for events. Halal Nails press on with a strong hold using our 10-pack Halal Nails Glue Tabs, so you can remove/change your nails whenever you're ready. Halal Nails remove and reapply in 3 minutes, in a damage-free process that leaves no residue. No acetone. No filing. Perfectly shaped and thin at the cuticle, you'll never see a ridge. Use code BULK15 at checkout to save %15 when ordering more than $100.\"}}, {\"@type\": \"Question\", \"name\": \"Where do Halal Nails ship from?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"99% of all press on nails are made in China. Our warehouse is also in China and we ship from there, as well. Companies who ship locally pay huge import costs. We avoid that and pass on our savings to you. If your country isn't on the shipping list, it's because we couldn't verify that it will reach you in time using standard shipping. Our products are fully tested, in-house, by Halal Nails. Note on Uyghur slave labor: We refuse to sell any nail product made forcibly. All our nails and glue tabs are machine-made, not handmade. We deal directly with excellent human beings and their factories, not suppliers with tainted supply lines. Our verification process was exhaustive, and we're proud to bring you truly Halal Nails.\"}}, {\"@type\": \"Question\", \"name\": \"How many times can you reuse Halal Nails?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Our variety packs are virgin ABS plastic. Our featured nails are gel or soft gel. All have flexibility. You can reuse them for as long as you like, but it is possible to warp them if you're not gentle when removing them. Halal Nails are designed not to lose their shine or fade in color.\"}}, {\"@type\": \"Question\", \"name\": \"Do Halal Nails damage your nails?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Halal Nails are non-damaging as they come with glue tabs, not nail glue. When you use liquid nail glue, the glue hardens and removal can be extremely difficult resulting in nail damage. Glue tabs are soft jelly tabs made of plastic polyners - no harsh chemicals. They remove easily and cleanly. But the simple form can be deceptive. The hold is strong and can last for several days. Make sure to always prep by massaging in lotion or oil or soaking in warm soapy water then use our press on nail remover card to gently remove the nails. Your natural nails also need to breathe to stay healthy, so a few days in between with no nails at all is a good idea.\"}}]"
     },
     {
   "slug": "jutti",
@@ -5048,18 +5048,18 @@
           "targetSlug": "halal-nails-cool-neutrals" 
         },
         { 
-          "image": "/images/halal-nails/attachments/larimar-velvet-nails-press-on-tortoise-shell-halal-nails-closeup.webp", 
-          "targetSlug": "velvet-nails-press-on-larimar-halal-nails" 
+          "image": "/images/halal-nails/attachments/halal-nails-ramadan-night-garden-green-cat-eye.webp", 
+          "targetSlug": "ramadan-2027-halal-nails-velvet-night-garden" 
         }
       ],
       "images": [
         { 
-          "url": "halal-nails/attachments/halal-nails-jelly-glass-black-shade.webp",
+          "url": "halal-nails/attachments/henna-black-smoke-glass-jelly-halal-nails.web",
           "alt": "Halal Nails black glass nails manicure quality halal press on nails in clean girl style. ",
           "figcaption": "Salon-look, classy gel nail designs. Kit includes 24 long, almond, Korean glass nails in Charcoal inside a metal gift box. Comes with a 10-sheet pack of strong hold Halal Nails Glue Tabs - for 20+ applications - and our press on nail remover card. International shipping $10, free over $50. Long nails bring just the right touch of drama for parties and events for you or someone special."
         },
         {
-          "url": "halal-nails/attachments/henna-black-smoke-glass-jelly-halal-nails.webp",
+          "url": "halal-nails/attachments/phalal-nails-jelly-glass-black-shade.webp",
           "alt": "Halal Nails black glass halal press on nails. Manicure quality transparent nails with gel coating.",
           "figcaption": "Black transparent glass nails."
         },
