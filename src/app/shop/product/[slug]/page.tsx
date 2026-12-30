@@ -610,8 +610,67 @@ export default async function ProductPage({ params }: PageProps) {
                 </figcaption>
               </figure>
 
+              {introText && (
+                <div
+                  className="text-gray-800 text-lg leading-relaxed mt-4 mb-8"
+                  dangerouslySetInnerHTML={{ __html: introText }}
+                />
+              )}
+
+              {/* --- SEWING PATTERN SECTION --- */}
+              {product.mainCategorySlugs?.includes('muslim-lehenga') &&
+               !product.name.toLowerCase().includes('readymade') && (
+                <PatternSelector />
+              )}
+
+              {remainingDescription && (
+                descriptionSections.length > 0 ? (
+                  /* Pages with "nail" or "nails" in the slug: each h2 section is a click-to-expand block, all closed to start with. The text is still in the page's HTML for search engines. */
+                  <div className="mt-4 border-t border-pink-100">
+                    {descriptionSections.map((section, idx) => (
+                      <details
+                        key={idx}
+                        className="group border-b border-pink-100 py-4"
+                      >
+                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                          <h2
+                            className="text-[#db2777] font-bold text-2xl"
+                            dangerouslySetInnerHTML={{ __html: section.title }}
+                          />
+                          <svg
+                            aria-hidden="true"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="h-6 w-6 shrink-0 text-[#db2777] transition-transform group-open:rotate-180"
+                          >
+                            <path d="M19 9l-7 7-7-7" />
+                          </svg>
+                        </summary>
+                        <div
+                          className="mt-4 text-black text-lg leading-relaxed whitespace-pre-wrap"
+                          dangerouslySetInnerHTML={{ __html: section.body }}
+                        />
+                      </details>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="mt-4">
+                    <div 
+                      className="text-black text-lg leading-relaxed whitespace-pre-wrap 
+                                 [&_h2]:text-[#db2777] [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:mt-8 [&_h2]:mb-4"
+                      dangerouslySetInnerHTML={{ __html: remainingDescription }}
+                    />
+                  </div>
+                )
+              )}
+
+              {/* Related Products — now sits under the description. */}
               {(product as any).suggestedAddOns && (product as any).suggestedAddOns.length >= 2 && (
-                <div className="mt-4 mb-8">
+                <div className="mt-12 mb-8">
                   <p className="text-black font-bold mb-4 text-xl capitalize">
                     Related Products:
                   </p>
@@ -671,64 +730,6 @@ export default async function ProductPage({ params }: PageProps) {
                     <p className="mt-3 text-sm text-gray-600">{productVideo.caption}</p>
                   )}
                 </div>
-              )}
-              
-              {introText && (
-                <div
-                  className="text-gray-800 text-lg leading-relaxed mt-4 mb-8"
-                  dangerouslySetInnerHTML={{ __html: introText }}
-                />
-              )}
-
-              {/* --- SEWING PATTERN SECTION --- */}
-              {product.mainCategorySlugs?.includes('muslim-lehenga') &&
-               !product.name.toLowerCase().includes('readymade') && (
-                <PatternSelector />
-              )}
-
-              {remainingDescription && (
-                descriptionSections.length > 0 ? (
-                  /* Pages with "nail" or "nails" in the slug: each h2 section is a click-to-expand block, all closed to start with. The text is still in the page's HTML for search engines. */
-                  <div className="mt-4 border-t border-pink-100">
-                    {descriptionSections.map((section, idx) => (
-                      <details
-                        key={idx}
-                        className="group border-b border-pink-100 py-4"
-                      >
-                        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                          <h2
-                            className="text-[#db2777] font-bold text-2xl"
-                            dangerouslySetInnerHTML={{ __html: section.title }}
-                          />
-                          <svg
-                            aria-hidden="true"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            className="h-6 w-6 shrink-0 text-[#db2777] transition-transform group-open:rotate-180"
-                          >
-                            <path d="M19 9l-7 7-7-7" />
-                          </svg>
-                        </summary>
-                        <div
-                          className="mt-4 text-black text-lg leading-relaxed whitespace-pre-wrap"
-                          dangerouslySetInnerHTML={{ __html: section.body }}
-                        />
-                      </details>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="mt-4">
-                    <div 
-                      className="text-black text-lg leading-relaxed whitespace-pre-wrap 
-                                 [&_h2]:text-[#db2777] [&_h2]:font-bold [&_h2]:text-2xl [&_h2]:mt-8 [&_h2]:mb-4"
-                      dangerouslySetInnerHTML={{ __html: remainingDescription }}
-                    />
-                  </div>
-                )
               )}
 
               {finalFaqs.length > 0 && (
