@@ -16,35 +16,39 @@ interface Product {
 interface Props {
   pool: Product[];
   galleryIndex: number;
+  // When true (nail blog pages), the products are shown in the order of the
+  // pool, three per gallery, continuing from one gallery to the next and
+  // starting over after the last product. When false, the gallery shuffles.
+  ordered?: boolean;
 }
 
 // Buy buttons under each nail product in the blog galleries. These two lists
-// are the same as the ones in the halal-nails category page file. If you
-// change one there (for example when a coming-soon product goes on sale),
-// change it here too. Products in neither list (dresses, hijabs, etc.) get
-// no button.
+// are the same as the ones in the product page file. If you change one there
+// (for example when a coming-soon product goes on sale), change it here too.
+// Products in neither list (dresses, hijabs, etc.) get no button.
 const PAYPAL_SLUGS = [
-  "hnb1001",
   "halal-nails-berries",
   "halal-nails-pink-neutrals",
   "halal-nails-cool-neutrals",
-  "pink-ombre-halal-nails",
-  "jelly-glass-halal-nails-black",
   "french-nails-neutral-nail-designs",
+  "jelly-glass-halal-nails-black",
+  "pink-ombre-halal-nails",
   "ramadan-2027-halal-nails-velvet-night-garden",
 ];
 const COMING_SOON_SLUGS = [
   "dark-red-cat-eye-artificial-nails",
   "white-cat-eye-hijabi-nails",
-  "velvet-nails-press-on-larimar-halal-nails",
   "shortcake-ombre-pink-halal-nails",
+  "velvet-nails-press-on-larimar-halal-nails",
   "toffee-ombre-nude-halal-nails",
 ];
 
-// The three current kits, in the order they should appear at the top of the
-// page: Pink Neutrals, Autumn Berries, Cool Neutrals.
+// Used on blog pages that are NOT about nails: the first gallery shows the
+// three original kits when they are in that article's pool.
 const FEATURED_SLUGS = [
-  "hijabi-nails-glue-tabs",
+  "halal-nails-pink-neutrals",
+  "halal-nails-berries",
+  "halal-nails-cool-neutrals",
 ];
 
 function clientShuffle(array: Product[]): Product[] {
@@ -54,6 +58,15 @@ function clientShuffle(array: Product[]): Product[] {
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
   return shuffled;
+}
+
+// Gallery 1 shows products 1-3, gallery 2 shows 4-6, gallery 3 shows 7-9
+// and so on. After the last product the list starts over, so every gallery
+// still has three products.
+function orderedItems(pool: Product[], galleryIndex: number): Product[] {
+  if (pool.length === 0) return [];
+  const start = ((galleryIndex - 1) * 3) % pool.length;
+  return [0, 1, 2].map((offset) => pool[(start + offset) % pool.length]);
 }
 
 // The blog page restyles every link inside its article (pink text, full
@@ -70,12 +83,15 @@ function fixButtonLinks(wrapper: HTMLDivElement | null) {
   });
 }
 
-export default function ShuffledProductGallery({ pool, galleryIndex }: Props) {
-  const [items, setItems] = useState<Product[]>([]);
+export default function ShuffledProductGallery({ pool, galleryIndex, ordered = false }: Props) {
+  const [shuffledItems, setShuffledItems] = useState<Product[]>([]);
 
   useEffect(() => {
+    // Ordered galleries need no shuffling.
+    if (ordered) return;
+
     if (galleryIndex === 1) {
-      // First gallery on the page: the three current kits, in a fixed order.
+      // First gallery on the page: the three original kits, in a fixed order.
       const featured = FEATURED_SLUGS
         .map((slug) => pool.find((p) => p.slug === slug))
         .filter((p): p is Product => Boolean(p));
@@ -86,22 +102,24 @@ export default function ShuffledProductGallery({ pool, galleryIndex }: Props) {
         const rest = clientShuffle(
           pool.filter((p) => !FEATURED_SLUGS.includes(p.slug))
         );
-        setItems([...featured, ...rest].slice(0, 3));
+        setShuffledItems([...featured, ...rest].slice(0, 3));
       } else {
-        setItems(featured);
+        setShuffledItems(featured);
       }
     } else {
       // Later galleries get their own independent shuffle so they always differ
-      setItems(clientShuffle(pool).slice(0, 3));
+      setShuffledItems(clientShuffle(pool).slice(0, 3));
     }
   }, []);
+
+  const items = ordered ? orderedItems(pool, galleryIndex) : shuffledItems;
 
   if (items.length === 0) return null;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 my-10 not-prose">
-      {items.map((prod) => (
-        <div key={prod.slug}>
+      {items.map((prod, idx) => (
+        <div key={`${prod.slug}-${idx}`}>
           <Link href={`/shop/product/${prod.slug}`} className="group block">
             {/* Same box as the featured image on the blog page:
                 400px high, rounded-3xl, shadow-2xl, light gray background */}
