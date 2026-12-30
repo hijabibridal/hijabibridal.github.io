@@ -10,6 +10,20 @@ import ShuffledProductGallery from "@/components/ShuffledProductGallery";
 
 const typedBlogData = blogData as any;
 
+// Products shown in the galleries on the nail blog pages, in this exact
+// order from the top. After the last one the list starts over, so every
+// row still has three products. Slugs must match bridal-products.json.
+const NAIL_GALLERY_SLUGS = [
+  'halal-nails-pink-neutrals',
+  'ramadan-2027-halal-nails-velvet-night-garden',
+  'french-nails-neutral-nail-designs',
+  'pink-ombre-halal-nails',
+  'halal-nails-berries',
+  'halal-nails-cool-neutrals',
+  'jelly-glass-halal-nails-black',
+  'shortcake-ombre-pink-halal-nails',
+];
+
 // ─── Static params ────────────────────────────────────────────────────────────
 export async function generateStaticParams() {
   const articles = typedBlogData?.articles || [];
@@ -123,6 +137,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       );
 
   const galleryPool = categoryPool.length > 0 ? categoryPool : productData.products;
+
+  // Nail blog pages: the gallery uses ONLY the products in NAIL_GALLERY_SLUGS,
+  // in that order, instead of shuffling. All other blog pages shuffle as before.
+  const nailGalleryPool = NAIL_GALLERY_SLUGS
+    .map((s) => productData.products.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const useOrderedGallery = isNailArticle && nailGalleryPool.length > 0;
 
   const faqSchema = article.FAQ_schema
     ? {
@@ -274,7 +295,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           const anchorId = toAnchor(headingText);
           return (
             <div key={i}>
-              <ShuffledProductGallery pool={galleryPool} galleryIndex={(i + 1) as any} />
+              <ShuffledProductGallery
+                pool={useOrderedGallery ? nailGalleryPool : galleryPool}
+                galleryIndex={(i + 1) as any}
+                ordered={useOrderedGallery}
+              />
               <div id={anchorId} dangerouslySetInnerHTML={{ __html: '<h2>' + part }} />
             </div>
           );
