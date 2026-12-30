@@ -74,14 +74,6 @@ export const HALAL_NAILS_VARIANTS: NailVariant[] = [
     url: 'https://hijabibridal.com/shop/product/ramadan-2027-halal-nails-velvet-night-garden',
     slug: 'ramadan-2027-halal-nails-velvet-night-garden',
   },
-  {
-    name: 'Test',
-    color: 'Cool Neutrals',
-    image: '/images/halal-nails/attachments/cool-neutrals-halal-nails-solo.webp',
-    sku: 'hnb1',
-    url: 'https://hijabibridal.com/shop/product/test',
-    slug: 'test',
-  },
 ]
 
 export const PAYPAL_ENABLED_SLUGS = HALAL_NAILS_VARIANTS.map((v) => v.slug)
