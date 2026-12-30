@@ -95,7 +95,8 @@ export const PRICES_BY_SKU: Record<string, number> = {
   hnb1003: BUNDLE_PRICE,
   hnb1004: 25,
   hnb1005: 25,
-  hnb1006: 25, 
+  hnb1006: 25,
+  hnb1007: 25,
   hnb1: 75,
 }
 
