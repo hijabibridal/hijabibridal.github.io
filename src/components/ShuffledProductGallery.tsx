@@ -31,6 +31,7 @@ const PAYPAL_SLUGS = [
   "pink-ombre-halal-nails",
   "jelly-glass-halal-nails-black",
   "french-nails-neutral-nail-designs",
+  "ramadan-2027-halal-nails-velvet-night-garden",
 ];
 const COMING_SOON_SLUGS = [
   "dark-red-cat-eye-artificial-nails",
@@ -38,7 +39,6 @@ const COMING_SOON_SLUGS = [
   "velvet-nails-press-on-larimar-halal-nails",
   "shortcake-ombre-pink-halal-nails",
   "toffee-ombre-nude-halal-nails",
-  "ramadan-2027-halal-nails-velvet-night-garden",
 ];
 
 // The three current kits, in the order they should appear at the top of the
