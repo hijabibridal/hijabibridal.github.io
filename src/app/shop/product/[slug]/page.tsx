@@ -311,8 +311,8 @@ export default async function ProductPage({ params }: PageProps) {
 
   // --- PRODUCT VIDEO ---
   // Optional. Add a "video" block to a product in bridal-products.json and the
-  // video shows right under the customer reviews (or under Related Products if
-  // there are no reviews yet). Products without a "video" block are unchanged.
+  // video shows between the intro text and the first h2 section of the
+  // description. Products without a "video" block are unchanged.
   const productVideo = (product as any).video;
   const videoUrl = productVideo?.url ? mediaUrl(String(productVideo.url), 'videos') : null;
   const videoPosterUrl = productVideo?.poster ? mediaUrl(String(productVideo.poster), 'images') : null;
@@ -623,6 +623,27 @@ export default async function ProductPage({ params }: PageProps) {
                 <PatternSelector />
               )}
 
+              {/* Product video — sits between the intro text and the first h2 section. Only shown when the product has a "video" block */}
+              {videoUrl && (
+                <div className="mt-4 mb-8">
+                  <video
+                    src={videoUrl}
+                    poster={videoPosterUrl || undefined}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    preload="metadata"
+                    aria-label={productVideo?.title || `${product.name} video`}
+                    className="aspect-square w-full max-w-md rounded-2xl border border-pink-100 bg-black object-contain shadow-sm"
+                  />
+                  {productVideo?.caption && (
+                    <p className="mt-3 text-sm text-gray-600">{productVideo.caption}</p>
+                  )}
+                </div>
+              )}
+
               {remainingDescription && (
                 descriptionSections.length > 0 ? (
                   /* Pages with "nail" or "nails" in the slug: each h2 section is a click-to-expand block, all closed to start with. The text is still in the page's HTML for search engines. */
@@ -668,7 +689,7 @@ export default async function ProductPage({ params }: PageProps) {
                 )
               )}
 
-              {/* Related Products — now sits under the description. */}
+              {/* Related Products — sits under the description. */}
               {(product as any).suggestedAddOns && (product as any).suggestedAddOns.length >= 2 && (
                 <div className="mt-12 mb-8">
                   <p className="text-black font-bold mb-4 text-xl capitalize">
@@ -708,27 +729,6 @@ export default async function ProductPage({ params }: PageProps) {
                     {averageRating.toFixed(1)} out of 5 · {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
                   </p>
                   <ReviewList reviews={productReviews} />
-                </div>
-              )}
-
-             {/* Product video — only shown when the product has a "video" block */}
-              {videoUrl && (
-                <div className="mt-8 mb-8">
-                  <video
-                    src={videoUrl}
-                    poster={videoPosterUrl || undefined}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    controls
-                    preload="metadata"
-                    aria-label={productVideo?.title || `${product.name} video`}
-                    className="aspect-square w-full max-w-md rounded-2xl border border-pink-100 bg-black object-contain shadow-sm"
-                  />
-                  {productVideo?.caption && (
-                    <p className="mt-3 text-sm text-gray-600">{productVideo.caption}</p>
-                  )}
                 </div>
               )}
 
