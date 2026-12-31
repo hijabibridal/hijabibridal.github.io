@@ -265,23 +265,32 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </p>
       </header>
 
-      {/* Featured image on the article page. Add "hideFeaturedImage": true to an article in blog-articles.json to leave it off this page (for example a video watch page). The image is still used for the blog list card, the share image and the article's structured data. */}
+      {/* Featured image on the article page. Add "hideFeaturedImage": true to an article in blog-articles.json to leave it off this page (for example a video watch page). The image is still used for the blog list card, the share image and the article's structured data.
+          Add "featuredImageCaption" to an article to show a caption under the image. It takes HTML, so it can hold links. Articles without it look the same as before. */}
       {article.featuredImageUrl && !article.hideFeaturedImage && (
-        <div className="mb-10 rounded-3xl overflow-hidden shadow-2xl relative bg-gray-50 h-[400px]">
-          {article.productUrl ? (
-            <Link href={article.productUrl.startsWith('/') ? article.productUrl : `/${article.productUrl}`} className="group cursor-pointer">
-              <Image 
-                src={article.featuredImageUrl} 
-                alt={article.featuredImageAlt} 
-                fill 
-                className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]" 
-                unoptimized 
-              />
-            </Link>
-          ) : (
-            <Image src={article.featuredImageUrl} alt={article.featuredImageAlt} fill className="object-contain p-4" unoptimized />
+        <figure className="mb-10">
+          <div className="rounded-3xl overflow-hidden shadow-2xl relative bg-gray-50 h-[400px]">
+            {article.productUrl ? (
+              <Link href={article.productUrl.startsWith('/') ? article.productUrl : `/${article.productUrl}`} className="group cursor-pointer">
+                <Image 
+                  src={article.featuredImageUrl} 
+                  alt={article.featuredImageAlt} 
+                  fill 
+                  className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]" 
+                  unoptimized 
+                />
+              </Link>
+            ) : (
+              <Image src={article.featuredImageUrl} alt={article.featuredImageAlt} fill className="object-contain p-4" unoptimized />
+            )}
+          </div>
+          {article.featuredImageCaption && (
+            <figcaption
+              className="mt-3 text-center text-sm text-gray-600 [&_a]:text-pink-600 [&_a]:font-bold [&_a]:underline [&_a:hover]:text-pink-700"
+              dangerouslySetInnerHTML={{ __html: article.featuredImageCaption }}
+            />
           )}
-        </div>
+        </figure>
       )}
 
       <div className="prose prose-pink max-w-none text-lg text-black
