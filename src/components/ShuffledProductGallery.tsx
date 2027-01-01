@@ -135,7 +135,7 @@ export default function ShuffledProductGallery({ pool, galleryIndex, ordered = f
               />
             </div>
             <p className="text-black font-bold uppercase text-[10px] tracking-widest text-center group-hover:text-pink-600">
-              {prod.name}
+              View Details: {prod.name}
             </p>
           </Link>
 
