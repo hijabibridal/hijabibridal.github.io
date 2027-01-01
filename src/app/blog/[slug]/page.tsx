@@ -286,7 +286,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
           {article.featuredImageCaption && (
             <figcaption
-              className="mt-3 text-center text-sm text-gray-600 [&_a]:text-pink-600 [&_a]:font-bold [&_a]:underline [&_a:hover]:text-pink-700"
+              className="mt-3 text-center text-lg text-gray-600 [&_a]:text-pink-600 [&_a]:font-bold [&_a]:underline [&_a:hover]:text-pink-700"
               dangerouslySetInnerHTML={{ __html: article.featuredImageCaption }}
             />
           )}
