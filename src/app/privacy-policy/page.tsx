@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4">1. Information We Collect</h2>
         <p className="mb-4">
-          If you're a casual visitor, we don't collect any personal information from you. Nor do we help social media and other platforms collect your personal browsing information via cookies. We don't use cookies at all. We suspect they are not ethical.
+          If you're a casual visitor, we don't collect any personal information from you. Nor do we use cookies and pixels to aid social media companies and other websites collect your personal browsing information. You might have given another company your permission to collect your information and they track you here, but we don't use tracking technology on our website. We suspect it's not ethical. We do use Google Analytics to track user session information in a non-personal manner, i.e., where you're coming from and how long you stay on a page. But we have no idea who you are, what your personal identifying information is and what your habits look like. We don't participate in tracking programs. 
         </p>
         <p>
           If you make a purchase from us, we only have the information you submit during checkout, excluding your payment information, which is securely encrypted by Paypal. We never see your payment information. We use the information you submit to ship your order and communicate with you about your order. One thing though, we ask for reviews after you receive your order. Once. If you email us your review, we'll post it under your name or initials, as you like.
@@ -21,14 +21,14 @@ export default function PrivacyPolicy() {
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4">2. How We Use Your Information</h2>
         <p className="mb-4">
-          We use the information you submit for customer support during shipping, to answer your questions and once to solicit a review. If we decide to send promotional materials, we'll put a little checkbox in the the checkout process for your permission.
+          We use the information you submit for customer support during shipping to answer your questions and once to solicit a review. If we decide to send promotional materials, we'll put a little checkbox in the the checkout process for your permission.
         </p>
       </section>
 
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4">3. Cookies</h2>
         <p className="mb-4">
-          We don't use cookies. We do use Google Analytics, but it doesn't tell us anything about you, personally, only where visitors come from and what pages they visit. Nothing that identifies any person. We don't think you would agree with the way cookies and tracking are used online, nor do we agree with online profiling. Even third-party review systems require cookies and collect customer info, if we let them. We don't. We ask for your review by email without sharing your info with review companies. It would benefit our marketing efforts if we did! But your info isn't a good trade-off.
+          We don't use cookies. We use Google Analytics and it might set a cookie that tells us whether you are a repeat visitor. That cookie doesn't tell us anything about you, personally, only where you're coming from and what pages you visit. We don't use tracking to identify any person. We don't agree with the way cookies and tracking are used online, nor do we agree with online profiling. Even third-party review systems require cookies and collect customer info, if we let them. We don't. We ask for your review by email without sharing your info with review companies. It would benefit our marketing efforts if we did! But your info isn't a good trade-off.
         </p>
       </section>
 
@@ -42,7 +42,7 @@ export default function PrivacyPolicy() {
       <section className="mb-8">
         <h2 className="text-2xl font-semibold mb-4">5. Data Retention</h2>
         <p>
-          We retain the information you submit only for as long as necessary to fulfill the purposes outlined in this policy. You can request removal of your personal data by contacting us directly.
+          We retain the information you submit only for as long as necessary to fulfill the purposes outlined in this policy. You can view or request removal of your personal data by contacting us directly.
         </p>
       </section>
 
